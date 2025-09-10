@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Pétition pour la mise en place du service Internet Fibre/ADSL</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background-color: #f4f4f4;
+    }
+    h1 {
+      color: #333;
+    }
+    p {
+      max-width: 700px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 20px;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+    input[type="text"], input[type="email"] {
+      width: 90%;
+      padding: 5px;
+    }
+    button {
+      margin: 10px 5px;
+      padding: 10px 20px;
+      background-color: #0b79d0;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #095b9b;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>PÉTITION POUR LA MISE EN PLACE DU SERVICE INTERNET FIBRE / ADSL</h1>
+
+  <p>
+    Nous, habitants de la région rurale de Tidsi, demandons avec insistance la mise en place du service Internet par fibre ou ADSL. L'accès à Internet est aujourd’hui essentiel pour l’éducation, le travail, la santé, et bien d’autres besoins du quotidien. Le manque de connexion limite grandement notre développement. Nous sollicitons les autorités et les opérateurs pour agir en ce sens.
+  </p>
+
+  <form id="petitionForm">
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Signature</th>
+        </tr>
+      </thead>
+      <tbody id="petitionBody">
+        <tr>
+          <td><input type="text" name="nom" required></td>
+          <td><input type="email" name="email" required></td>
+          <td><input type="text" name="signature" required></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <button type="button" onclick="ajouterLigne()">Ajouter</button>
+    <button type="submit">Enregistrer</button>
+    <button type="button" onclick="modifierDerniereLigne()">Modifier dernière ligne</button>
+  </form>
+
+  <script>
+    function ajouterLigne() {
+      const tbody = document.getElementById("petitionBody");
+      const newRow = document.createElement("tr");
+      newRow.innerHTML = `
+        <td><input type="text" name="nom" required></td>
+        <td><input type="email" name="email" required></td>
+        <td><input type="text" name="signature" required></td>
+      `;
+      tbody.appendChild(newRow);
+    }
+
+    function modifierDerniereLigne() {
+      const rows = document.querySelectorAll("#petitionBody tr");
+      if (rows.length > 0) {
+        const lastRow = rows[rows.length - 1];
+        const inputs = lastRow.querySelectorAll("input");
+        inputs.forEach(input => input.disabled = false); // Réactive les champs
+      }
+    }
+
+    document.getElementById("petitionForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Les données ont été enregistrées localement (à configurer pour l'envoi réel).");
+    });
+  </script>
+
+</body>
+</html>
